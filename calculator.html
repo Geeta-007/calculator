@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern UI Grid Calculator</title>
+    <style>
+        /* Base reset and center placement */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #11111e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Calculator Container Card */
+        .box {
+            width: 360px;
+            background-color: #232334;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 100px repeat(4, 70px);
+            gap: 14px;
+        }
+
+        /* Shared button styling */
+        .sbox {
+            background-color: #2d2d44;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 600;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s ease;
+        }
+
+        /* Hover and active feedback */
+        .sbox:hover {
+            background-color: #3d3d5c;
+            transform: translateY(-2px);
+        }
+
+        .sbox:active {
+            transform: translateY(1px);
+        }
+
+        /* Screen Display Alignment */
+        #screen {
+            grid-column: 1 / 5;
+            background-color: #161623;
+            border-radius: 16px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            font-size: 36px;
+            font-family: monospace;
+            color: #00ffcc;
+            overflow-x: auto;
+            white-space: nowrap;
+            letter-spacing: 1px;
+            cursor: default;
+        }
+
+        /* Dynamic style overrides for functional buttons */
+        .sbox[onclick*="/"], 
+        .sbox[onclick*="*"], 
+        .sbox[onclick*="-"], 
+        .sbox[onclick*="+"] {
+            background-color: #ff9f0a;
+            color: #ffffff;
+        }
+
+        .sbox[onclick*="/"]:hover, 
+        .sbox[onclick*="*"]:hover, 
+        .sbox[onclick*="-"]:hover, 
+        .sbox[onclick*="+"]:hover {
+            background-color: #ffb03a;
+        }
+
+        .sbox[onclick*="="] {
+            background-color: #00ffcc;
+            color: #11111e;
+        }
+
+        .sbox[onclick*="="]:hover {
+            background-color: #33ffd6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <!-- Display Output Screen -->
+        <div class="sbox" id="screen"></div>
+
+        <!-- Row 1 Buttons -->
+        <div class="sbox" onclick="cal('7')">7</div>
+        <div class="sbox" onclick="cal('8')">8</div>
+        <div class="sbox" onclick="cal('9')">9</div>
+        <div class="sbox" onclick="cal('/')">/</div>
+
+        <!-- Row 2 Buttons -->
+        <div class="sbox" onclick="cal('4')">4</div>
+        <div class="sbox" onclick="cal('5')">5</div>
+        <div class="sbox" onclick="cal('6')">6</div>
+        <div class="sbox" onclick="cal('*')">*</div>
+
+        <!-- Row 3 Buttons -->
+        <div class="sbox" onclick="cal('1')">1</div>
+        <div class="sbox" onclick="cal('2')">2</div>
+        <div class="sbox" onclick="cal('3')">3</div>
+        <div class="sbox" onclick="cal('-')">-</div>
+
+        <!-- Row 4 Buttons -->
+        <div class="sbox" onclick="cal('0')">0</div>
+        <div class="sbox" onclick="cal('.')">.</div>
+        <div class="sbox" onclick="cal('=')">=</div>
+        <div class="sbox" onclick="cal('+')">+</div>
+    </div>
+
+    <script>
+        let screentext = ""; // Fixed initialization bug
+
+        function screenupdate(txt) {
+            screentext += txt;
+            document.getElementById("screen").innerText = screentext;
+        }
+
+        function cal(btn) {
+            switch(btn) {
+                case '1': case '2': case '3': case '4': case '5':
+                case '6': case '7': case '8': case '9': case '0':
+                case '.': case '+': case '-': case '*': case '/':
+                    screenupdate(btn);
+                    break;
+                case '=':
+                    let temp = document.getElementById("screen").innerText;
+                    if (temp) {
+                        try {
+                            let result = eval(temp);
+                            document.getElementById("screen").innerText = result;
+                            screentext = result.toString(); // Update state with result
+                        } catch(err) {
+                            document.getElementById("screen").innerText = "Error";
+                            screentext = "";
+                        }
+                    }
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
